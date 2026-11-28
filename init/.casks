@@ -25,7 +25,6 @@ cask google-drive
 cask gpg-suite-no-mail
 cask imageoptim
 cask imazing
-cask notion
 cask obsidian
 cask qlmarkdown
 cask raycast
