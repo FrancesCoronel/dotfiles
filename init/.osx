@@ -45,11 +45,10 @@ duti -s org.videolan.vlc   mov viewer
 duti -s org.videolan.vlc   mkv viewer
 
 echo ""
-echo "Disabling OS X Gate Keeper"
-echo "(You'll be able to install any app you want from here on, not just Mac App Store apps)"
-sudo spctl --master-disable
-sudo defaults write /var/db/SystemPolicy-prefs.plist enabled -string no
-defaults write com.apple.LaunchServices LSQuarantine -bool false
+echo "Keeping Gatekeeper and download quarantine on"
+echo "(Blocks unsigned apps and warns before opening files from the internet. Homebrew casks still install fine.)"
+sudo spctl --master-enable
+defaults delete com.apple.LaunchServices LSQuarantine 2>/dev/null || true
 
 echo ""
 echo "Expanding the save panel by default"
@@ -68,6 +67,15 @@ sudo defaults write /Library/Preferences/com.apple.loginwindow AdminHostInfo Hos
 echo ""
 echo "Check for software updates daily, not just once per week"
 defaults write com.apple.SoftwareUpdate ScheduleFrequency -int 1
+
+echo ""
+echo "Download and install macOS, security and App Store updates automatically"
+sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool true
+sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool true
+sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true
+sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool true
+sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool true
+sudo defaults write /Library/Preferences/com.apple.commerce AutoUpdate -bool true
 
 echo ""
 echo "Disable smart quotes and smart dashes as they’re annoying when typing code"
@@ -257,3 +265,10 @@ for k in 64 65; do /usr/libexec/PlistBuddy -c "Delete :AppleSymbolicHotKeys:$k" 
 /usr/libexec/PlistBuddy -c "Add :AppleSymbolicHotKeys:64 dict" -c "Add :AppleSymbolicHotKeys:64:enabled bool false" "$P"
 /usr/libexec/PlistBuddy -c "Add :AppleSymbolicHotKeys:65 dict" -c "Add :AppleSymbolicHotKeys:65:enabled bool false" "$P"
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+
+# SCREENSHOTS
+
+echo ""
+echo "Saving screenshots to Downloads"
+defaults write com.apple.screencapture location -string "$HOME/Downloads"
+killall SystemUIServer
