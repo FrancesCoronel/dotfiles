@@ -24,7 +24,6 @@ cask chatgpt
 cask cleanmymac
 cask discord
 cask figma
-cask github
 cask google-chrome
 cask google-drive
 cask gpg-suite-no-mail
@@ -42,7 +41,7 @@ cask spotify
 cask suspicious-package
 cask the-unarchiver
 cask todoist-app
-cask visual-studio-code
+cask zed
 cask vlc
 cask warp
 cask whatsapp
