@@ -41,11 +41,11 @@ cask spotify
 cask suspicious-package
 cask the-unarchiver
 cask todoist-app
-cask zed
 cask vlc
 cask warp
 cask whatsapp
 cask wispr-flow
+cask zed
 cask zoom
 
 echo ""
