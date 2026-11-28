@@ -230,3 +230,19 @@ defaults write com.apple.dock expose-animation-duration -float 0.3
 echo ""
 echo "Add a context menu item for showing the Web Inspector in web views"
 defaults write NSGlobalDomain WebKitDeveloperExtras -bool true
+
+# HOT CORNERS
+# 0/1: none, 2: Mission Control, 3: app windows, 4: Desktop, 5: screen saver,
+# 10: display sleep, 11: Launchpad, 12: Notification Center, 13: lock screen, 14: Quick Note
+
+echo ""
+echo "Setting hot corners: bottom-left starts the screen saver, bottom-right opens Launchpad"
+defaults write com.apple.dock wvous-tl-corner -int 1
+defaults write com.apple.dock wvous-tl-modifier -int 0
+defaults write com.apple.dock wvous-tr-corner -int 1
+defaults write com.apple.dock wvous-tr-modifier -int 0
+defaults write com.apple.dock wvous-bl-corner -int 5
+defaults write com.apple.dock wvous-bl-modifier -int 0
+defaults write com.apple.dock wvous-br-corner -int 11
+defaults write com.apple.dock wvous-br-modifier -int 0
+killall Dock

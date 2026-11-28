@@ -19,35 +19,24 @@ function cask() {
 
 cask 1password
 cask aerial
-cask bartender
-cask chatgpt
 cask cleanmymac
-cask discord
-cask figma
-cask github
 cask google-chrome
 cask google-drive
 cask gpg-suite-no-mail
-cask granola
 cask imageoptim
 cask imazing
-cask linear
-cask loom
-cask notion
 cask obsidian
 cask qlmarkdown
 cask raycast
-cask readdle-spark
 cask slack
-cask spotify
 cask suspicious-package
 cask the-unarchiver
 cask todoist-app
-cask visual-studio-code
 cask vlc
 cask warp
 cask whatsapp
 cask wispr-flow
+cask zed
 cask zoom
 
 echo ""
