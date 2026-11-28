@@ -27,7 +27,6 @@ cask figma
 cask google-chrome
 cask google-drive
 cask gpg-suite-no-mail
-cask granola
 cask imageoptim
 cask imazing
 cask loom
@@ -35,7 +34,6 @@ cask notion
 cask obsidian
 cask qlmarkdown
 cask raycast
-cask readdle-spark
 cask slack
 cask spotify
 cask suspicious-package
