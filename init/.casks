@@ -19,7 +19,6 @@ function cask() {
 
 cask 1password
 cask aerial
-cask bartender
 cask cleanmymac
 cask google-chrome
 cask google-drive
