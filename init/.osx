@@ -246,3 +246,14 @@ defaults write com.apple.dock wvous-bl-modifier -int 0
 defaults write com.apple.dock wvous-br-corner -int 11
 defaults write com.apple.dock wvous-br-modifier -int 0
 killall Dock
+
+# SPOTLIGHT
+# Free up Cmd+Space (and Option+Cmd+Space) for Raycast
+
+echo ""
+echo "Turning off the Spotlight keyboard shortcuts so Raycast can use Cmd+Space"
+P="$HOME/Library/Preferences/com.apple.symbolichotkeys.plist"
+for k in 64 65; do /usr/libexec/PlistBuddy -c "Delete :AppleSymbolicHotKeys:$k" "$P" 2>/dev/null; done
+/usr/libexec/PlistBuddy -c "Add :AppleSymbolicHotKeys:64 dict" -c "Add :AppleSymbolicHotKeys:64:enabled bool false" "$P"
+/usr/libexec/PlistBuddy -c "Add :AppleSymbolicHotKeys:65 dict" -c "Add :AppleSymbolicHotKeys:65:enabled bool false" "$P"
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
