@@ -1,0 +1,6 @@
+node_modules/
+# Latina Essential is licensed. Never commit the font files.
+*.otf
+*.ttf
+*.woff
+*.woff2

@@ -24,6 +24,7 @@ Locally, `.claude/settings.json` denies these commands and `.claude/hooks/guard-
 | `git/.gitconfig` | Global Git config, copied to `~/.gitconfig` by option 3 of `init/.gituser` |
 | `git/gitignore_global` | Global ignore patterns, kept for reference; no script installs it |
 | `.github/` | GitHub settings only: workflows, Dependabot, community files |
+| `.claude/skills/diagrams/` | Claude skill that renders diagrams in Frances's design system to 2x PNG (Node + Playwright). Its fonts are fetched at render time and never committed. |
 
 If you move a file, update every script that copies it (search `bootstrap.sh` and `init/` for the path).
 

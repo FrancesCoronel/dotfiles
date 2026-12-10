@@ -1,0 +1,363 @@
+/*
+ * Frances Coronel diagram styles.
+ * Tokens come from the "Frances Coronel Design System" artifact (project/tokens.json).
+ * render.mjs injects this file, the @font-face rules and inline Lucide icons.
+ * Latina Essential is licensed: it is loaded at render time only, never committed.
+ * Figtree (OFL) is the free fallback.
+ */
+
+:root {
+  /* Color */
+  --teal-900: #253137;      /* primary ink, feature bands */
+  --raspberry: #ca2e55;     /* the only accent. Never as text on teal-900 (2.6:1) */
+  --linen: #dacec8;
+  --bg-warm: #f6f2f0;       /* diagram card background */
+  --white: #ffffff;
+  --border: #e4ddd9;
+  --border-strong: #d4cac4;
+  --fg: var(--teal-900);
+  --fg-muted: #5b676d;      /* 5.2:1 on bg-warm. Fails on linen (3.8:1) */
+  --fg-on-dark: #ffffff;
+  --fg-on-dark-muted: #b7c0c4;
+  --code-bg: #0c474f;       /* terminal motif */
+  --code-line: #95c753;
+  --red-100: #f4d5dd;
+  --red-700: #9e2b25;
+  --green-100: #d9ebcc;     /* green-700 on it is 4.4:1: too low for text */
+  --green-50: #e8f3e0;      /* text-bearing success fill: green-700 is 4.8:1 */
+  --green-700: #1b7a00;
+  --gold-100: #fbefc7;
+  --blue-100: #dce7ed;
+  --blue-700: #247692;
+
+  /* Type */
+  --font: "Latina Essential", "Figtree", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --mono: "SF Mono", ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", Menlo, monospace;
+
+  /* Shape */
+  --radius-card: 18px;
+  --radius-band: 22px;
+  --radius-diagram: 28px;
+  --shadow-md: 0 4px 12px rgba(37, 49, 55, .08), 0 2px 4px rgba(37, 49, 55, .06);
+  --shadow-lg: 0 18px 40px rgba(37, 49, 55, .12), 0 4px 10px rgba(37, 49, 55, .06);
+
+  /* Layout: 900px wide, rendered at 2x. Keep it vertical for phones. */
+  --diagram-width: 900px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { background: transparent; }
+
+body {
+  font-family: var(--font);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  padding: 24px; /* room for the card's shadow; trimmed by the element screenshot */
+}
+
+.lucide {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  stroke-width: 2;
+  vertical-align: -0.125em;
+}
+
+code, .mono { font-family: var(--mono); font-size: .9em; }
+
+/* ---------- The diagram card: one per image, transparent corners ---------- */
+
+.diagram {
+  width: var(--diagram-width);
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-diagram);
+  padding: 56px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.eyebrow {
+  color: var(--raspberry);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: -16px;
+}
+
+.title {
+  font-weight: 800;
+  font-size: 52px;
+  line-height: 1.08;
+  letter-spacing: -.01em;
+}
+
+.lead {
+  font-weight: 300;
+  font-size: 26px;
+  color: var(--fg-muted);
+  margin-top: -12px;
+}
+
+/* ---------- Cards and nodes ---------- */
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.node {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.node-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: var(--linen);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  flex: none;
+}
+.node-icon.gold { background: var(--gold-100); }
+.node-icon.blue { background: var(--blue-100); }
+.node-icon.round { border-radius: 50%; }
+
+.node-title { font-weight: 700; font-size: 30px; line-height: 1.2; }
+.node-sub { font-weight: 300; font-size: 24px; color: var(--fg-muted); }
+
+/* ---------- Pills ---------- */
+
+.pills { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--white);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+/* ---------- Connector between stacked blocks ---------- */
+
+.connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: -14px 0;
+  color: var(--fg-muted);
+}
+.connector::before,
+.connector::after {
+  content: "";
+  width: 2px;
+  height: 22px;
+  background: var(--border-strong);
+}
+.connector .pill { margin: 0; }
+.connector .arrow { font-size: 26px; line-height: 1; margin-top: -2px; }
+
+/* ---------- Feature band (dark teal) ---------- */
+
+.band {
+  background: var(--teal-900);
+  color: var(--fg-on-dark);
+  border-radius: var(--radius-band);
+  box-shadow: var(--shadow-lg);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.band .band-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.band .band-title { font-weight: 700; font-size: 32px; display: flex; align-items: center; gap: 14px; }
+.band .node-sub { color: var(--fg-on-dark-muted); }
+.band .node-icon { background: rgba(255, 255, 255, .06); color: var(--fg-on-dark); border: 2px solid rgba(255, 255, 255, .14); }
+.band .pill { background: transparent; color: var(--fg-on-dark); border-color: rgba(255, 255, 255, .28); }
+/* Raspberry on a band is a ring or a fill, never text. */
+.band .node-icon.alert { border-color: var(--raspberry); background: rgba(202, 46, 85, .16); }
+
+/* Vertical chain of nodes inside a band or card */
+.chain { display: flex; flex-direction: column; gap: 22px; position: relative; }
+.chain > .node { position: relative; }
+.chain > .node:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 31px;
+  top: 64px;
+  width: 2px;
+  height: 22px;
+  background: rgba(255, 255, 255, .16);
+}
+.card .chain > .node:not(:last-child)::after { background: var(--border-strong); }
+
+/* ---------- Numbered steps (flows) ---------- */
+
+.steps { display: flex; flex-direction: column; gap: 0; }
+
+.step {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  column-gap: 26px;
+  position: relative;
+  padding-bottom: 36px;
+}
+.step:last-child { padding-bottom: 0; }
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 31px;
+  top: 72px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--border-strong);
+}
+.step-num {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--teal-900);
+  color: var(--fg-on-dark);
+  font-weight: 800;
+  font-size: 28px;
+  display: grid;
+  place-items: center;
+}
+.step-body { display: flex; flex-direction: column; gap: 14px; padding-top: 10px; }
+.step-title { font-weight: 700; font-size: 32px; line-height: 1.2; }
+.step-text { font-weight: 300; font-size: 24px; color: var(--fg-muted); }
+
+/* ---------- Terminal motif for code ---------- */
+
+.terminal {
+  background: var(--code-bg);
+  color: var(--fg-on-dark);
+  border-radius: var(--radius-card);
+  padding: 22px 28px;
+  font-family: var(--mono);
+  font-size: 22px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.terminal .hl { color: var(--code-line); }
+
+/* ---------- Status: success and error ---------- */
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+.status {
+  border-radius: var(--radius-card);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.status-title { font-weight: 700; font-size: 26px; display: flex; align-items: center; gap: 10px; }
+.status-text { font-weight: 300; font-size: 22px; color: var(--fg); }
+.status.ok { background: var(--green-50); }
+.status.ok .status-title { color: var(--green-700); }
+.status.err { background: var(--red-100); }
+.status.err .status-title { color: var(--red-700); }
+
+/* Inline error/ok badge, e.g. next to a node in a band */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-weight: 700;
+  font-size: 22px;
+  white-space: nowrap;
+}
+.badge.err { background: var(--red-100); color: var(--red-700); }
+.badge.ok { background: var(--green-50); color: var(--green-700); }
+
+/* ---------- Env vars: every one is labelled confidential or config ---------- */
+
+.env {
+  background: var(--code-bg);
+  border-radius: var(--radius-card);
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.env-head {
+  color: var(--code-line);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.env-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--code-line);
+  font-family: var(--mono);
+  font-size: 22px;
+}
+.env-row > span { display: flex; align-items: center; gap: 12px; }
+.tag-confidential,
+.tag-config {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 4px 14px;
+}
+.tag-confidential { background: var(--red-100); color: var(--red-700); }
+.tag-config { background: var(--green-50); color: var(--green-700); }
+
+/* ---------- Chat ---------- */
+
+.chat { display: flex; align-items: center; gap: 16px; }
+.bubble {
+  background: var(--teal-900);
+  color: var(--fg-on-dark);
+  border-radius: 22px 22px 6px 22px;
+  padding: 18px 26px;
+  align-self: flex-start;
+  font-size: 26px;
+  font-weight: 300;
+}
+.bubble.reply {
+  background: var(--white);
+  color: var(--fg);
+  border: 1.5px solid var(--border);
+  border-radius: 22px 22px 22px 6px;
+}
+.avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--linen); flex: none; }
