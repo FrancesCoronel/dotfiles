@@ -39,7 +39,7 @@ You write the diagram as a small HTML file using the classes in `assets/diagram.
 | `.eyebrow`, `.title`, `.lead` | Raspberry label, Heavy 800 title, Light 300 subtitle. |
 | `.card` | White block with a warm hairline border and a soft teal shadow. |
 | `.node` > `.node-icon` + `.node-title` / `.node-sub` | An icon tile plus a label. Tile tints: default linen, `.gold`, `.blue`. Add `.round` for circles. |
-| `.pills` > `.pill` | Small labels: clients, options, facts. |
+| `.pills` > `.pill` | Small labels: clients, options, facts. Put a logo or icon first. |
 | `.connector` | Vertical line between blocks, with an optional `.pill` label and `.arrow`. |
 | `.band` | Dark teal (`#253137`) feature band for the main system. Use `.band-head` and `.band-title`. |
 | `.chain` | A vertical list of `.node`s joined by a line (works in a band or a card). |
@@ -52,6 +52,11 @@ You write the diagram as a small HTML file using the classes in `assets/diagram.
 | `.chat` > `.bubble` (`.reply`) + `img.avatar` | Chat messages. |
 
 Icons: `<i data-lucide="key-round"></i>`, using any name from lucide.dev/icons. Icons inherit the text color and size.
+
+Company and tool logos: `<i data-brand="vercel"></i>`, using a slug from simpleicons.org (Simple Icons, CC0, 3,400+ logos). They sit wherever a Lucide icon would, such as in pills, node tiles or band titles.
+- By default a logo is one color and follows the text, which keeps the palette calm. Add `data-color` (`<i data-brand="claude" data-color></i>`) to use the brand's own color, at most once or twice per diagram.
+- Some brands asked Simple Icons to remove their logos, including Slack, OpenAI and Splitwise. For those, use a plain text pill, or a Lucide icon that describes the thing (`message-square` for a chat app). The script fails and names any missing slug.
+- Follow a project's own logo rules. For example, splitwise-mcp says never to use the Splitwise logo. Logos are trademarks: use them only to name the tool, never to suggest the company endorses the project.
 
 Memoji: only `memoji-smile.png`, as a chat avatar. Fetch it from the design system (`project/assets/Memojis/memoji-smile.png`) next to the HTML file, and don't commit it to public repos. Never use the laptop memoji: it shows an Apple logo.
 

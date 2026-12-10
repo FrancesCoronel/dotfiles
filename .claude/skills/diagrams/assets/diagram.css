@@ -361,3 +361,6 @@ code, .mono { font-family: var(--mono); font-size: .9em; }
   border-radius: 22px 22px 22px 6px;
 }
 .avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--linen); flex: none; }
+
+/* Company and tool logos (Simple Icons). Same size as Lucide icons; filled, not stroked. */
+.lucide.brand { stroke: none; }

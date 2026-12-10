@@ -12,7 +12,8 @@
 //
 // The HTML file holds only the diagram markup (a single .diagram element) plus a
 // <meta name="description"> with the alt text. This script adds the styles, the
-// fonts and the Lucide icons (<i data-lucide="name"></i>).
+// fonts, the Lucide icons (<i data-lucide="name"></i>) and company logos
+// from Simple Icons (<i data-brand="slug"></i>).
 
 import { createRequire } from "node:module";
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
@@ -103,6 +104,27 @@ body = body.replace(/<i\s+data-lucide="([a-z0-9-]+)"([^>]*)><\/i>/g, (_, name, r
   const cls = /class="([^"]*)"/.exec(rest)?.[1];
   return svg.replace('class="lucide', `aria-hidden="true" class="lucide${cls ? " " + cls : ""}`);
 });
+// Company and tool logos from Simple Icons (CC0): <i data-brand="vercel"></i>.
+// One color (currentColor) by default; add data-color to use the brand's own hex.
+const missingBrands = new Set();
+let brands;
+body = body.replace(/<i\s+data-brand="([a-z0-9.-]+)"([^>]*)><\/i>/g, (_, slug, rest) => {
+  try {
+    brands ??= Object.values(require("simple-icons"));
+  } catch {
+    console.error(`✗ Missing simple-icons. Run: npm ci --prefix "${skillDir}"`);
+    process.exit(2);
+  }
+  const icon = brands.find((i) => i.slug === slug);
+  if (!icon) {
+    missingBrands.add(slug);
+    return "";
+  }
+  const fill = /data-color/.test(rest) ? `#${icon.hex}` : "currentColor";
+  return icon.svg
+    .replace(/<title>[\s\S]*?<\/title>/, "")
+    .replace('<svg role="img"', `<svg aria-hidden="true" class="lucide brand" fill="${fill}"`);
+});
 const css = readFileSync(join(skillDir, "assets", "diagram.css"), "utf8");
 const page = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <base href="${pathToFileURL(dirname(inputPath) + "/").href}">
@@ -124,6 +146,7 @@ try {
 
   const report = await tab.evaluate(CHECKS);
   for (const name of missingIcons) problems.fail.push(`Unknown Lucide icon "${name}" (see lucide.dev/icons).`);
+  for (const slug of missingBrands) problems.fail.push(`No Simple Icons logo "${slug}" (see simpleicons.org). Some brands, such as Slack and OpenAI, are not available: use a text pill or a local SVG instead.`);
   problems.fail.push(...report.fail);
   problems.warn.push(...report.warn);
   if (latina && !report.latinaUsed) problems.fail.push("Latina Essential did not load.");
