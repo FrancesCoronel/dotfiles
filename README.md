@@ -41,6 +41,7 @@
     - [Code Command in Path](#code-command-in-path)
     - [Visual Studio Code Extensions](#visual-studio-code-extensions)
 - [Theming](#theming)
+- [Claude diagram skill](#claude-diagram-skill)
 - [Usage](#usage)
 - [Contributing](#contributing)
   - [Code of Conduct](#code-of-conduct)
@@ -217,6 +218,19 @@ Accents are as follows in accordance to [Sublime Text 3 Material Theme](https://
 ![Red Orange](https://img.shields.io/badge/Red_Orange-%23F74A50-lightgrey.svg?colorB=F74A50)
 ![Red](https://img.shields.io/badge/Red-%23E57373-lightgrey.svg?colorB=E57373)
 ![Yellow](https://img.shields.io/badge/Yellow-%23FFA000-lightgrey.svg?colorB=FFA000)
+
+## Claude diagram skill
+
+[`.claude/skills/diagrams/`](.claude/skills/diagrams/SKILL.md) is a Claude skill that draws diagrams in my design system: Latina Essential, dark teal and raspberry on warm neutrals, Lucide icons. It writes 2x PNGs that work in GitHub light and dark mode and read well on a phone. A render script checks contrast, text size and voice before it writes anything.
+
+<img src=".claude/skills/diagrams/examples/flow.png" alt="Diagram titled How a diagram gets made, in five steps. Step 1, you describe what to show. Step 2, Claude picks a layout, a numbered flow or a stack, and writes the HTML. Step 3, the render script adds the brand fonts, colors and icons, then checks contrast, text size and voice, and either passes or names what to fix. Step 4, Claude looks at the PNG and fixes what reads badly on a phone. Step 5, you get a 2x PNG with alt text, ready for a README." width="450">
+
+Claude Code loads it automatically in this repo. To use it in every project, link it into your user skills:
+
+```bash
+mkdir -p ~/.claude/skills && ln -s ~/.dotfiles/.claude/skills/diagrams ~/.claude/skills/diagrams
+npm ci --prefix ~/.dotfiles/.claude/skills/diagrams
+```
 
 ## Usage
 

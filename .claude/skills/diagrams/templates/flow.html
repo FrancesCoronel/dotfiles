@@ -1,0 +1,62 @@
+<!-- Template: numbered vertical flow. Copy, then replace the content. -->
+<meta name="description" content="Diagram titled How a diagram gets made, in five steps. Step 1, you describe what to show, for example: draw the settle-up flow for the README. Step 2, Claude picks a layout, a numbered flow or a stack, and writes the HTML. Step 3, the render script adds Latina Essential, the brand colors and Lucide icons, then checks contrast, text size and voice. It either passes, or fails with what to fix, such as contrast 2.6 to 1 on dark teal. Step 4, Claude looks at the PNG and fixes what reads badly on a phone. Step 5, you get a 2x PNG with alt text, ready for a README.">
+
+<div class="diagram">
+  <div class="eyebrow">How it works</div>
+  <h1 class="title">How a diagram gets made</h1>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">You describe what to show</div>
+        <div class="bubble">Draw the settle-up flow for the README</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Claude picks a layout and writes HTML</div>
+        <div class="pills">
+          <span class="pill"><i data-lucide="list-ordered"></i>Numbered flow</span>
+          <span class="pill"><i data-lucide="layers"></i>Stack</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">The render script styles and checks it</div>
+        <div class="terminal"><span class="hl">node scripts/render.mjs</span> flow.html flow.png</div>
+        <div class="grid-2">
+          <div class="status ok">
+            <div class="status-title"><i data-lucide="circle-check"></i>Passes</div>
+            <div class="status-text">Contrast, text size and voice all check out</div>
+          </div>
+          <div class="status err">
+            <div class="status-title"><i data-lucide="circle-x"></i>Fails</div>
+            <div class="status-text">It names what to fix, like contrast 2.6:1 on dark teal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">Claude looks at the PNG and fixes it</div>
+        <div class="step-text">Checked at phone width, on GitHub light and dark</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-title">You get a PNG with alt text</div>
+        <div class="bubble reply">Ready for your README 🦄</div>
+      </div>
+    </div>
+  </div>
+</div>

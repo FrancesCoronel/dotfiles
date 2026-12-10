@@ -1,0 +1,79 @@
+<!-- Template: architecture stack (card, connector, dark teal band, card). Copy, then replace the content. -->
+<meta name="description" content="Diagram titled What renders a diagram. At the top, a card for your diagram file: plain HTML using the skill's classes, with alt text in a meta tag. An arrow leads into a dark teal band labelled render.mjs, which runs four steps in order: inject styles, the brand tokens and components; load fonts, Latina Essential from your design system or the free Figtree fallback, with an error badge saying it stops if the fonts are missing; inline Lucide icons from lucide-static; and run checks for contrast, text size, voice and env var labels. The band also lists one env var, LATINA_FONTS_DIR, labelled config. An arrow leads out to a final card: a 2x PNG with transparent corners and a phone preview.">
+
+<div class="diagram">
+  <div class="eyebrow">Under the hood</div>
+  <h1 class="title">What renders a diagram</h1>
+  <p class="lead">One script, one stylesheet. Nothing to keep running.</p>
+
+  <div class="card">
+    <div class="node">
+      <div class="node-icon"><i data-lucide="file-code"></i></div>
+      <div>
+        <div class="node-title">Your diagram file</div>
+        <div class="node-sub">Plain HTML with alt text in a meta tag</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector">
+    <span class="pill"><i data-lucide="terminal"></i>node scripts/render.mjs</span>
+    <span class="arrow"><i data-lucide="arrow-down"></i></span>
+  </div>
+
+  <div class="band">
+    <div class="band-head">
+      <div class="band-title"><i data-lucide="sparkles"></i>render.mjs</div>
+      <span class="pill">Headless Chromium</span>
+    </div>
+    <div class="chain">
+      <div class="node">
+        <div class="node-icon round"><i data-lucide="palette"></i></div>
+        <div>
+          <div class="node-title">Inject styles</div>
+          <div class="node-sub">Brand tokens and components</div>
+        </div>
+      </div>
+      <div class="node">
+        <div class="node-icon round alert"><i data-lucide="type"></i></div>
+        <div style="flex:1">
+          <div class="node-title">Load fonts</div>
+          <div class="node-sub">Latina Essential, or Figtree</div>
+        </div>
+        <span class="badge err"><i data-lucide="circle-x"></i>Stops if missing</span>
+      </div>
+      <div class="node">
+        <div class="node-icon round"><i data-lucide="shapes"></i></div>
+        <div>
+          <div class="node-title">Inline Lucide icons</div>
+          <div class="node-sub">From the lucide-static package</div>
+        </div>
+      </div>
+      <div class="node">
+        <div class="node-icon round"><i data-lucide="shield-check"></i></div>
+        <div>
+          <div class="node-title">Run checks</div>
+          <div class="node-sub">Contrast · text size · voice · env labels</div>
+        </div>
+      </div>
+    </div>
+    <div class="env">
+      <div class="env-head"><i data-lucide="sliders-horizontal"></i>Environment variables</div>
+      <div class="env-row"><span><i data-lucide="sliders-horizontal"></i>LATINA_FONTS_DIR</span><span class="tag-config">Config</span></div>
+    </div>
+  </div>
+
+  <div class="connector">
+    <span class="arrow"><i data-lucide="arrow-down"></i></span>
+  </div>
+
+  <div class="card">
+    <div class="node">
+      <div class="node-icon gold"><i data-lucide="image"></i></div>
+      <div>
+        <div class="node-title">A 2x PNG</div>
+        <div class="node-sub">Transparent corners, so it works in light and dark mode</div>
+      </div>
+    </div>
+  </div>
+</div>

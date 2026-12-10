@@ -1,0 +1,14 @@
+{
+  "name": "fc-diagrams",
+  "private": true,
+  "description": "Renders diagrams in Frances Coronel's design system to 2x PNG.",
+  "type": "module",
+  "scripts": {
+    "render": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/figtree": "5.3.0",
+    "lucide-static": "1.79.0",
+    "simple-icons": "16.38.1"
+  }
+}
