@@ -9,7 +9,7 @@ on:
 
 jobs:
   codeql:
-    uses: FrancesCoronel/workflows/.github/workflows/codeql.yml@v1
+    uses: FrancesCoronel/workflows/.github/workflows/codeql.yml@90774b8fe25a1dc903fa0e513d24a9d90f269ede # v1
     with:
       queries: security-and-quality
     permissions:

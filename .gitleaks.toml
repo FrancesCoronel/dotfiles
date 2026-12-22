@@ -1,0 +1,10 @@
+# Used by the "security / secrets" check, which scans the full Git history.
+[extend]
+useDefault = true
+
+# Hundreds of MB of emoji and Unicode reference pages with inline base64 images.
+# They were deleted years ago but stay in history, and scanning them ran past the
+# job's 10-minute limit, so the check never finished.
+[[allowlists]]
+description = "Old Alfred emoji and Unicode reference pages"
+paths = ['''^bin/alfred/Alfred\.alfredpreferences/workflows/[^/]+/(emoji|unicode|full-emoji-list|full-emoji-modifiers|skin-tones)\.html?$''']
