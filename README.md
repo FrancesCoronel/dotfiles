@@ -55,14 +55,14 @@ My macOS setup: shell configs (zsh and bash with a Starship prompt), Homebrew ca
 The `sudo` command is necessary for Homebrew to be installed and for some others.
 
 ```bash
-# Download the latest release from GitHub into your home folder
+# Download the current version from GitHub into your home folder
 cd ~
-curl -L -O https://github.com/FrancesCoronel/dotfiles/archive/11.0.zip
+curl -L -O https://github.com/FrancesCoronel/dotfiles/archive/refs/heads/master.zip
 
 # Unzip it and rename the folder to ~/.dotfiles
-unzip 11.0.zip
-mv dotfiles-11.0 .dotfiles
-rm 11.0.zip
+unzip master.zip
+mv dotfiles-master .dotfiles
+rm master.zip
 
 # Run bootstrap!
 sh ~/.dotfiles/bootstrap.sh
