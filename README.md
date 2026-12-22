@@ -15,6 +15,8 @@
 
 # Dotfiles
 
+My macOS setup: shell configs (zsh and bash with a Starship prompt), Homebrew casks, fonts, terminal themes and macOS defaults. Copy it to `~/.dotfiles`, run `bootstrap.sh`, then run the `init/` scripts one at a time (see [Installation](#installation)).
+
 [![GitHub Issues](https://img.shields.io/github/issues/FrancesCoronel/dotfiles.svg?style=flat-square)](https://github.com/FrancesCoronel/dotfiles/issues) [![GitHub Pull Requests](https://img.shields.io/github/issues-pr/FrancesCoronel/dotfiles.svg?style=flat-square)](https://github.com/FrancesCoronel/dotfiles/pulls) [![MIT License](https://img.shields.io/github/license/FrancesCoronel/dotfiles.svg?style=flat-square)](https://badges.mit-license.org)
 
 > This sets up my dev environment to be very Material Design friendly.
