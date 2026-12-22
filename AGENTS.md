@@ -33,7 +33,8 @@ If you move a file, update every script that copies it (search `bootstrap.sh` an
 - Scripts are Bash (`#!/usr/bin/env bash`) for macOS, indented with 2 spaces (see `.editorconfig`). Quote variables and pass ShellCheck. `.shellcheckrc` disables SC1090 and SC1091, since the scripts source files that only exist on the machine being set up.
 - Never commit secrets, tokens, SSH keys or machine-specific paths beyond `$HOME`.
 - Keep the README's install steps in sync when you add or rename an `init/` script.
-- CI comes from the shared workflows in [FrancesCoronel/workflows](https://github.com/FrancesCoronel/workflows).
+- The README installs a tagged release, so changes on `master` reach a new Mac only after a new release. When you cut one, update the version in the README's install steps.
+- CI comes from the shared workflows in [FrancesCoronel/workflows](https://github.com/FrancesCoronel/workflows), pinned to the commit SHA behind `v1` because CodeQL flags mutable tags.
 
 ## Checks
 

@@ -55,13 +55,14 @@ My macOS setup: shell configs (zsh and bash with a Starship prompt), Homebrew ca
 The `sudo` command is necessary for Homebrew to be installed and for some others.
 
 ```bash
-# Download latest version from Github
-curl -L -O https://github.com/FrancesCoronel/dotfiles/archive/9.0.zip
+# Download the latest release from GitHub into your home folder
+cd ~
+curl -L -O https://github.com/FrancesCoronel/dotfiles/archive/11.0.zip
 
-# Unzip the file and move to root
-unzip 9.0.zip
-mv dotfiles-9.0 .dotfiles
-rm 9.0.zip
+# Unzip it and rename the folder to ~/.dotfiles
+unzip 11.0.zip
+mv dotfiles-11.0 .dotfiles
+rm 11.0.zip
 
 # Run bootstrap!
 sh ~/.dotfiles/bootstrap.sh
@@ -117,6 +118,7 @@ These are listed in `bootstrap.sh`.
 - [asciinema](https://asciinema.org/)
 - [duti](http://duti.org/)
 - [eza](https://eza.rocks/)
+- [gh](https://cli.github.com/)
 - [git-lfs](https://git-lfs.github.com/)
 - [git](https://git-scm.com/)
 - [howdoi](https://github.com/gleitz/howdoi)
@@ -124,7 +126,6 @@ These are listed in `bootstrap.sh`.
 - [ffmpeg](https://ffmpeg.org/)
 - [nginx](https://www.nginx.com/)
 - [node](https://nodejs.org)
-- [now](https://zeit.co/now)
 - [openssl](https://www.openssl.org/)
 - [pandoc](https://pandoc.org/index.html)
 - [python](https://www.python.org/)
