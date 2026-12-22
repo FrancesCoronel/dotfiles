@@ -1,0 +1,15 @@
+# Old findings in Git history, all in files that no longer exist. One line per
+# exact finding, so anything new still fails the check.
+
+# Third-party Alfred and Sketch plugins
+109c15474b06453ded1694d7cc49fcb5a12d4331:bin/sketch/Plugins/eddiesigner-sketch-map-generator-d625268/Map Generator.sketchplugin/Contents/Sketch/script.cocoascript:gcp-api-key:10
+2d6e04f69f4409554c0b13b285ee250ae92a4af3:bin/alfred/Alfred.alfredpreferences/workflows/user.workflow.4B9C2D1E-FE9F-49C7-9358-4CB963204649/release.py:curl-auth-header:34
+b28177047ece086adfa49a89182f57cde644e908:bin/alfred/Alfred.alfredpreferences/workflows/user.workflow.DEDF5652-6FEF-4776-80D8-ACEDF577D06A/release.py:curl-auth-header:38
+b73d67b6de697c1bce804ed82127e2d35a528abe:bin/sketch/Plugins/unsplash.sketchplugin/Contents/Sketch/DataProvider.js.map:generic-api-key:1
+c2cad7949c2303e6f67fcb884fe4b04dced9ba65:bin/alfred/Alfred.alfredpreferences/workflows/user.workflow.89CE3884-F0D1-4D46-A5FA-6980A94D0B63/alfredtweet.php:generic-api-key:8
+c2cad7949c2303e6f67fcb884fe4b04dced9ba65:bin/alfred/Alfred.alfredpreferences/workflows/user.workflow.89CE3884-F0D1-4D46-A5FA-6980A94D0B63/alfredtweet.php:generic-api-key:9
+c2cad7949c2303e6f67fcb884fe4b04dced9ba65:bin/alfred/Alfred.alfredpreferences/workflows/user.workflow.A0FA12D8-F6B0-4184-A997-6FBBB719D50B/input_city.sh:gcp-api-key:6
+
+# Old Sublime Text settings
+081ecfffc8abfd6702f34aa39809ba3577021536:bin/subl/User/SyncSettings.sublime-settings:generic-api-key:2
+bcee3186a29d1d32e0da38a45c7d516690ec82b1:bin/subl/User/codeivate-st.sublime-settings:generic-api-key:10
