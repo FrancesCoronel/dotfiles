@@ -14,15 +14,21 @@ concurrency:
 
 jobs:
   ci:
-    uses: FrancesCoronel/workflows/.github/workflows/ci-shell.yml@b502794c5982ebf06a46d13abc515a61eaf384e7 # v1
+    uses: FrancesCoronel/workflows/.github/workflows/ci-shell.yml@90774b8fe25a1dc903fa0e513d24a9d90f269ede # v1
 
   security:
-    uses: FrancesCoronel/workflows/.github/workflows/security.yml@b502794c5982ebf06a46d13abc515a61eaf384e7 # v1
+    uses: FrancesCoronel/workflows/.github/workflows/security.yml@90774b8fe25a1dc903fa0e513d24a9d90f269ede # v1
+
+  agent-readiness:
+    uses: FrancesCoronel/workflows/.github/workflows/agent-readiness.yml@90774b8fe25a1dc903fa0e513d24a9d90f269ede # v1
+    permissions:
+      contents: read
+      issues: write # the shared workflow asks for it; only its site check uses it
 
   dependabot:
-    needs: [ci, security]
+    needs: [ci, security, agent-readiness]
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
-    uses: FrancesCoronel/workflows/.github/workflows/dependabot-automerge.yml@b502794c5982ebf06a46d13abc515a61eaf384e7 # v1
+    uses: FrancesCoronel/workflows/.github/workflows/dependabot-automerge.yml@90774b8fe25a1dc903fa0e513d24a9d90f269ede # v1
     permissions:
       contents: write
       pull-requests: write
