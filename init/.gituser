@@ -23,7 +23,8 @@ function gitconfig () {
   read -r -p "Please enter your Git Author Name: " GIT_AUTHOR_NAME
   git config --global user.name "$GIT_AUTHOR_NAME"
 
-  # Commit emails are public on public repositories
+  # Commit emails are public on public repositories, so use the noreply address
+  # from https://github.com/settings/emails (GitHub blocks pushes that expose a real one)
   read -r -p "Please enter your Git Author Email: " GIT_AUTHOR_EMAIL
   git config --global user.email "$GIT_AUTHOR_EMAIL"
 
