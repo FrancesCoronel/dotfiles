@@ -9,7 +9,7 @@ on:
 
 jobs:
   codeql:
-    uses: FrancesCoronel/workflows/.github/workflows/codeql.yml@90774b8fe25a1dc903fa0e513d24a9d90f269ede # v1
+    uses: FrancesCoronel/workflows/.github/workflows/codeql.yml@2b5a3e5809d47c7b67d85864fff590f5c0f4533f # v1
     with:
       languages: '["javascript-typescript","actions","python"]'
       queries: security-and-quality
