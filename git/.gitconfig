@@ -1,6 +1,6 @@
 [user]
 	name = Frances Coronel
-	email = hello@francescoronel.com
+	email = 4284691+FrancesCoronel@users.noreply.github.com
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
